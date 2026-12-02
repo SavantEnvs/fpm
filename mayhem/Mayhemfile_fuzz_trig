@@ -1,0 +1,10 @@
+project: savantenvs/fpm
+target: fuzz_trig
+
+cmds:
+  - cmd: /mayhem/fuzz_trig
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_trig/testsuite

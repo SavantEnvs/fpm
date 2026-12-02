@@ -1,0 +1,10 @@
+project: savantenvs/fpm
+target: fuzz_math
+
+cmds:
+  - cmd: /mayhem/fuzz_math
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_math/testsuite

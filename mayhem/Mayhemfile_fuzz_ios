@@ -1,0 +1,11 @@
+project: savantenvs/fpm
+target: fuzz_ios
+
+cmds:
+  - cmd: /mayhem/fuzz_ios
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/fuzz_ios/fuzz_ios.dict
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_ios/testsuite
